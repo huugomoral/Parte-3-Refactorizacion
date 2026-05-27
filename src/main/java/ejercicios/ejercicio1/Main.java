@@ -39,7 +39,7 @@ public class Main {
         }
     }
 
-    private static String obtenerDatos(Set<Ciudad> ciudades) {
+    static String obtenerDatos(Set<Ciudad> ciudades) {
         long nCiudadesNorte = ciudades.stream().
                                 filter(ciudad -> ciudad.getLatitud() > 0).
                                 count();
