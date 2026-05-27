@@ -14,6 +14,19 @@ public class Main {
         Path outPath = Paths.get("ficheros/ciudadesAnalisis.txt");
         Set<Ciudad> ciudades = new HashSet<>();
         //lectura del fichero csv
+        cargarCiudadesDesdeCSV(inPath, ciudades);
+        System.out.printf("Leídas %d ciudades%n", ciudades.size());
+        String datos = obtenerDatos(ciudades);
+        System.out.println(datos);
+        try {
+            Files.writeString(outPath, datos);
+            System.out.printf("Escritos %d bytes en el fichero %s%n", Files.size(outPath), outPath);
+        } catch (IOException e) {
+            System.err.println(e);
+        }
+    }
+
+    private static void cargarCiudadesDesdeCSV(Path inPath, Set<Ciudad> ciudades) {
         try {
             List<String> lineas = Files.readAllLines(inPath);
             for (String linea : lineas) {
@@ -27,15 +40,6 @@ public class Main {
             }
         } catch (IOException e) {
             System.err.println(e);;
-        }
-        System.out.printf("Leídas %d ciudades%n", ciudades.size());
-        String datos = obtenerDatos(ciudades);
-        System.out.println(datos);
-        try {
-            Files.writeString(outPath, datos);
-            System.out.printf("Escritos %d bytes en el fichero %s%n", Files.size(outPath), outPath);
-        } catch (IOException e) {
-            System.err.println(e);
         }
     }
 
