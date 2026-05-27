@@ -9,7 +9,7 @@ public class Ciudad {
     private final double latitud;
 
     public Ciudad(String nombreCiudad, String nombrePais, double longitud, double latitud) {
-        this.nombreCiudad = nombreCiudad;
+        nombreCiudad = nombreCiudad;
         this.nombrePais = nombrePais;
         this.longitud = longitud;
         this.latitud = latitud;
@@ -35,22 +35,22 @@ public class Ciudad {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Ciudad ciudad = (Ciudad) o;
-        return Objects.equals(nombreCiudad.toLowerCase(), ciudad.nombreCiudad.toLowerCase())
-                && Objects.equals(nombrePais.toLowerCase(), ciudad.nombrePais.toLowerCase());
+        return Objects.equals(getNombreCiudad().toLowerCase(), ciudad.getNombreCiudad().toLowerCase())
+                && Objects.equals(getNombrePais().toLowerCase(), ciudad.getNombrePais().toLowerCase());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nombreCiudad, nombrePais);
+        return Objects.hash(getNombreCiudad(), getNombrePais());
     }
 
     @Override
     public String toString() {
         StringBuilder sBuilder = new StringBuilder();
-        sBuilder.append("ciudad: ").append(nombreCiudad).append('\n');
-        sBuilder.append("país: ").append(nombrePais).append('\n');
-        sBuilder.append("latitud: ").append(String.format("%.2f", latitud)).append('\n');
-        sBuilder.append("longitud: ").append(String.format("%.2f", longitud)).append('\n');
+        sBuilder.append("ciudad: ").append(getNombreCiudad()).append('\n');
+        sBuilder.append("país: ").append(getNombrePais()).append('\n');
+        sBuilder.append("latitud: ").append(String.format("%.2f", getLatitud())).append('\n');
+        sBuilder.append("longitud: ").append(String.format("%.2f", getLongitud())).append('\n');
         return sBuilder.toString();
     }
 

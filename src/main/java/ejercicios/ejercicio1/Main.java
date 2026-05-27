@@ -20,9 +20,9 @@ public class Main {
         //lectura del fichero csv
         cargarCiudadesDesdeCSV(inPath, ciudades);
         System.out.printf("Leídas %d ciudades%n", ciudades.size());
-        System.out.println(obtenerDatos(ciudades));
+        System.out.println(obtenerDatos(ciudades, 0));
         try {
-            Files.writeString(outPath, obtenerDatos(ciudades));
+            Files.writeString(outPath, obtenerDatos(ciudades, 0));
             System.out.printf("Escritos %d bytes en el fichero %s%n", Files.size(outPath), outPath);
         } catch (IOException e) {
             System.err.println(e);
@@ -48,12 +48,12 @@ public class Main {
         }
     }
 
-    static String obtenerDatos(Set<Ciudad> ciudades) {
+    static String obtenerDatos(Set<Ciudad> ciudades, double latitudReferencia) {
         long nCiudadesNorte = ciudades.stream().
-                                filter(ciudad -> ciudad.getLatitud() > 0).
+                                filter(ciudad -> ciudad.getLatitud() > latitudReferencia).
                                 count();
         long nCiudadesEste = ciudades.stream().
-                filter(ciudad -> ciudad.getLongitud() > 0).
+                filter(ciudad -> ciudad.getLongitud() > latitudReferencia).
                 count();
         long nCiudadesSpain = ciudades.stream().
                 filter(ciudad -> ciudad.getNombrePais().equalsIgnoreCase(PAIS_ESPANA)).
