@@ -20,10 +20,9 @@ public class Main {
         //lectura del fichero csv
         cargarCiudadesDesdeCSV(inPath, ciudades);
         System.out.printf("Leídas %d ciudades%n", ciudades.size());
-        String datos = obtenerDatos(ciudades);
-        System.out.println(datos);
+        System.out.println(obtenerDatos(ciudades));
         try {
-            Files.writeString(outPath, datos);
+            Files.writeString(outPath, obtenerDatos(ciudades));
             System.out.printf("Escritos %d bytes en el fichero %s%n", Files.size(outPath), outPath);
         } catch (IOException e) {
             System.err.println(e);

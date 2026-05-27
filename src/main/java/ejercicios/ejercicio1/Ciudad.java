@@ -46,12 +46,12 @@ public class Ciudad {
 
     @Override
     public String toString() {
-        StringBuilder sBuilider = new StringBuilder();
-        sBuilider.append("ciudad: ").append(nombreCiudad).append('\n');
-        sBuilider.append("país: ").append(nombrePais).append('\n');
-        sBuilider.append("latitud: ").append(String.format("%.2f", latitud)).append('\n');
-        sBuilider.append("longitud: ").append(String.format("%.2f", longitud)).append('\n');
-        return sBuilider.toString();
+        StringBuilder sBuilder = new StringBuilder();
+        sBuilder.append("ciudad: ").append(nombreCiudad).append('\n');
+        sBuilder.append("país: ").append(nombrePais).append('\n');
+        sBuilder.append("latitud: ").append(String.format("%.2f", latitud)).append('\n');
+        sBuilder.append("longitud: ").append(String.format("%.2f", longitud)).append('\n');
+        return sBuilder.toString();
     }
 
 
