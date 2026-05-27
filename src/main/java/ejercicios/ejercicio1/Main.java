@@ -38,7 +38,9 @@ public class Main {
                 try {
                     double longitud = Double.parseDouble(tokens[2]);
                     double latitud = Double.parseDouble(tokens[3]);
-                    ciudades.add(new Ciudad(tokens[0], tokens[1], longitud, latitud ));
+                    String nombre = tokens[0];
+                    String pais = tokens[1];
+                    ciudades.add(new Ciudad(nombre, pais, longitud, latitud ));
                 } catch (NumberFormatException e) {
                     System.err.println(e);                }
             }
