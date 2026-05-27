@@ -9,6 +9,10 @@ import java.util.List;
 import java.util.Set;
 
 public class Main {
+
+    public static final String PAIS_ESPANA = "spain";
+    public static final String PAIS_CHINA = "china";
+
     public static void main(String[] args) {
         Path inPath  = Paths.get("ficheros/ciudades.csv");
         Path outPath = Paths.get("ficheros/ciudadesAnalisis.txt");
@@ -51,10 +55,10 @@ public class Main {
                 filter(ciudad -> ciudad.getLongitud() > 0).
                 count();
         long nCiudadesSpain = ciudades.stream().
-                filter(ciudad -> ciudad.getNombrePais().equalsIgnoreCase("spain")).
+                filter(ciudad -> ciudad.getNombrePais().equalsIgnoreCase(PAIS_ESPANA)).
                 count();
         long nCiudadesChina = ciudades.stream().
-                filter(ciudad -> ciudad.getNombrePais().equalsIgnoreCase("china")).
+                filter(ciudad -> ciudad.getNombrePais().equalsIgnoreCase(PAIS_CHINA)).
                 count();
         StringBuilder sBuilder = new StringBuilder();
         sBuilder.append("Nº de ciudades del norte: ").append(nCiudadesNorte).append('\n');
