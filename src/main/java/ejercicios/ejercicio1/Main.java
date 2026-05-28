@@ -12,6 +12,8 @@ public class Main {
 
     public static final String PAIS_ESPANA = "spain";
     public static final String PAIS_CHINA = "china";
+    public static final int POS_LONG = 2;
+    public static final int POS_LAT = 3;
 
     public static void main(String[] args) {
         Path inPath  = Paths.get("ficheros/ciudades.csv");
@@ -35,17 +37,21 @@ public class Main {
             for (String linea : lineas) {
                 String[] tokens = linea.split(",");
                 try {
-                    double longitud = Double.parseDouble(tokens[2]);
-                    double latitud = Double.parseDouble(tokens[3]);
-                    String nombre = tokens[0];
-                    String pais = tokens[1];
-                    ciudades.add(new Ciudad(nombre, pais, longitud, latitud ));
+                    crearYAnadirCiudad(ciudades, tokens);
                 } catch (NumberFormatException e) {
                     System.err.println(e);                }
             }
         } catch (IOException e) {
             System.err.println(e);;
         }
+    }
+
+    private static void crearYAnadirCiudad(Set<Ciudad> ciudades, String[] tokens) {
+        double longitud = Double.parseDouble(tokens[POS_LONG]);
+        double latitud = Double.parseDouble(tokens[POS_LAT]);
+        String nombre = tokens[0];
+        String pais = tokens[1];
+        ciudades.add(new Ciudad(nombre, pais, longitud, latitud ));
     }
 
     static String obtenerDatos(Set<Ciudad> ciudades, double latitudReferencia) {
@@ -61,6 +67,10 @@ public class Main {
         long nCiudadesChina = ciudades.stream().
                 filter(ciudad -> ciudad.getNombrePais().equalsIgnoreCase(PAIS_CHINA)).
                 count();
+        return formatearSalida(ciudades, nCiudadesNorte, nCiudadesEste, nCiudadesSpain, nCiudadesChina);
+    }
+
+    private static String formatearSalida(Set<Ciudad> ciudades, long nCiudadesNorte, long nCiudadesEste, long nCiudadesSpain, long nCiudadesChina) {
         StringBuilder sBuilder = new StringBuilder();
         sBuilder.append("Nº de ciudades del norte: ").append(nCiudadesNorte).append('\n');
         int size = ciudades.size();

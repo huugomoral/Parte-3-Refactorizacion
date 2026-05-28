@@ -9,7 +9,7 @@ public class Ciudad {
     private final double latitud;
 
     public Ciudad(String nombreCiudad, String nombrePais, double longitud, double latitud) {
-        nombreCiudad = nombreCiudad;
+        this.nombreCiudad = nombreCiudad;
         this.nombrePais = nombrePais;
         this.longitud = longitud;
         this.latitud = latitud;
