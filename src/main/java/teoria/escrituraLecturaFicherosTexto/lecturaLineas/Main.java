@@ -8,13 +8,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
+
+    public static final String DELIMITADOR_CSV = ",";
+
     public static void main(String[] args) {
         List<Persona> personas = new ArrayList<>();
-        Path inPath = Paths.get("ficheros/personas.csv");
         try {
-            List<String> lineas = Files.readAllLines(inPath);
+            List<String> lineas = Files.readAllLines(Paths.get("ficheros/personas.csv"));
             for (String linea : lineas) {
-                String[] tokens = linea.split(",");
+                String[] tokens = linea.split(DELIMITADOR_CSV);
                 String nombrePersona = tokens[0].trim();
                 String sEdadPersona = tokens[1].trim();
                 try {
@@ -26,7 +28,7 @@ public class Main {
                 }
             }
         } catch (IOException  e) {
-            System.err.println(e);;
+            System.err.println(e);
         }
         personas.forEach(System.out::println);
         System.out.println("Fin de programa");
